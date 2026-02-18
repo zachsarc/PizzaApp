@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/pizzaOrderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/PizzaOrderText"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/pizzaType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="237dp"
+        android:text="@string/Choose_Your_Pizza_Type"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pizzaOrderTitle" />
+
+    <TextView
+        android:id="@+id/pizzaSize"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="237dp"
+        android:text="@string/Choose_Pizza_Size"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/typeGroup" />
+
+    <TextView
+        android:id="@+id/extraToppings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="13dp"
+        android:text="@string/Extra_Toppings"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pizzaSizeGroup" />
+
+    <RadioGroup
+        android:id="@+id/typeGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="285dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pizzaType">
+
+        <RadioButton
+            android:id="@+id/Pepperoni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="radioButtonClick"
+            android:minHeight="48dp"
+            android:text="@string/Pepperoni" />
+
+        <RadioButton
+            android:id="@+id/BbqChicken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="radioButtonClick"
+            android:text="@string/BBQ_Chicken" />
+
+        <RadioButton
+            android:id="@+id/Margherita"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="radioButtonClick"
+            android:text="@string/Margherita" />
+
+        <RadioButton
+            android:id="@+id/Hawaiian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="radioButtonClick"
+            android:text="@string/Hawaiian" />
+    </RadioGroup>
+
+    <RadioGroup
+        android:id="@+id/pizzaSizeGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pizzaSize">
+
+        <RadioButton
+            android:id="@+id/small"
+            android:checked="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/Small_Size" />
+
+        <RadioButton
+            android:id="@+id/medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/Medium_Size" />
+
+        <RadioButton
+            android:id="@+id/large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/Large_Size" />
+
+    </RadioGroup>
+
+    <CheckBox
+        android:id="@+id/tomatoesCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/Tomatoes_Check"
+        app:layout_constraintEnd_toStartOf="@+id/mushroomCheck"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/extraToppings" />
+
+    <CheckBox
+        android:id="@+id/mushroomCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Mushroom_Text"
+        app:layout_constraintEnd_toStartOf="@+id/olivesCheck"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/tomatoesCheck"
+        app:layout_constraintTop_toTopOf="@+id/tomatoesCheck" />
+
+    <CheckBox
+        android:id="@+id/olivesCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Olive_Check"
+        app:layout_constraintEnd_toStartOf="@+id/spinachCheck"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/mushroomCheck"
+        app:layout_constraintTop_toTopOf="@+id/mushroomCheck" />
+
+    <CheckBox
+        android:id="@+id/spinachCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Spinach_Check"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/olivesCheck"
+        app:layout_constraintTop_toTopOf="@+id/olivesCheck" />
+
+    <TextView
+        android:id="@+id/QuantityLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/QuantityLabel"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tomatoesCheck" />
+
+    <Button
+        android:id="@+id/decrementButton"
+        android:layout_width="61dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="25dp"
+        android:backgroundTint="#E91E1E"
+        android:onClick="quantityChange"
+        android:text="@string/Decrement"
+        app:iconPadding="8dp"
+        app:iconSize="18dp"
+        app:layout_constraintBottom_toBottomOf="@+id/QuantityLabel"
+        app:layout_constraintStart_toEndOf="@+id/QuantityLabel"
+        app:layout_constraintTop_toTopOf="@+id/QuantityLabel" />
+
+    <Button
+        android:id="@+id/incrementButton"
+        android:layout_width="61dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="114dp"
+        android:backgroundTint="#E91E1E"
+        android:onClick="quantityChange"
+        android:text="@string/Increment"
+        app:iconPadding="8dp"
+        app:iconSize="18dp"
+        app:layout_constraintBottom_toBottomOf="@+id/decrementButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/decrementButton" />
+
+    <TextView
+        android:id="@+id/qtyText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/QuantityCounter"
+        app:layout_constraintBottom_toBottomOf="@+id/decrementButton"
+        app:layout_constraintEnd_toStartOf="@+id/incrementButton"
+        app:layout_constraintHorizontal_bias="0.422"
+        app:layout_constraintStart_toEndOf="@+id/decrementButton"
+        app:layout_constraintTop_toTopOf="@+id/decrementButton" />
+
+    <TextView
+        android:id="@+id/SubtotalLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"
+        android:text="@string/SubtotalLabel"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/SubtotalValue"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/QuantityLabel" />
+
+    <TextView
+        android:id="@+id/SubtotalValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="278dp"
+        android:text="@string/TotalLabel"
+        app:layout_constraintBottom_toBottomOf="@+id/SubtotalLabel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/SubtotalLabel"
+        app:layout_constraintTop_toTopOf="@+id/SubtotalLabel" />
+
+    <TextView
+        android:id="@+id/TaxLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/TaxLabel"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/TaxValue"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/DeliveryFeeLabel" />
+
+    <TextView
+        android:id="@+id/TaxValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11dp"
+        android:layout_marginEnd="277dp"
+        android:text="@string/TaxValue"
+        app:layout_constraintBottom_toBottomOf="@+id/TaxLabel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/TaxLabel"
+        app:layout_constraintTop_toTopOf="@+id/TaxLabel" />
+
+    <Switch
+        android:id="@+id/DeliverySwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:minHeight="48dp"
+        android:text="@string/DeliveryFeeSwitch"
+        app:layout_constraintBottom_toBottomOf="@+id/DeliveryFeeLabel"
+        app:layout_constraintStart_toEndOf="@+id/DeliveryFeeLabel"
+        app:layout_constraintTop_toTopOf="@+id/DeliveryFeeLabel" />
+
+    <TextView
+        android:id="@+id/DeliveryFeeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/DeliveryFeeLabel"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/DeliverySwitch"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SubtotalLabel" />
+
+    <TextView
+        android:id="@+id/TipLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/TipLabel"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/TipValue"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TaxLabel" />
+
+    <TextView
+        android:id="@+id/TipValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="65dp"
+        android:text="@string/TipValue"
+        app:layout_constraintBottom_toBottomOf="@+id/TipLabel"
+        app:layout_constraintStart_toEndOf="@+id/TipLabel"
+        app:layout_constraintTop_toTopOf="@+id/TipLabel"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <SeekBar
+        android:id="@+id/TipBar"
+        android:layout_width="248dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/TipValue"
+        app:layout_constraintStart_toEndOf="@+id/TipValue"
+        app:layout_constraintTop_toTopOf="@+id/TipValue" />
+
+    <TextView
+        android:id="@+id/TipProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="80dp"
+        android:text="@string/TipProgress"
+        app:layout_constraintEnd_toEndOf="@+id/TipBar"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/TipBar"
+        app:layout_constraintTop_toBottomOf="@+id/incrementButton" />
+
+    <TextView
+        android:id="@+id/TotalOrderLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/TotalOrderLabel"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/TotalValue"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TipLabel" />
+
+    <TextView
+        android:id="@+id/TotalValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="17dp"
+        android:layout_marginEnd="277dp"
+        android.text="@string/TotalValue"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/TotalOrderLabel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/TotalOrderLabel"
+        app:layout_constraintTop_toTopOf="@+id/TotalOrderLabel"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <Button
+        android:id="@+id/ResetButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="11dp"
+        android:backgroundTint="#FF9800"
+        android:onClick="resetOrder"
+        android:text="@string/ResetButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TotalOrderLabel" />
+
+    <Button
+        android:id="@+id/OrderButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="211dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="#03A9F4"
+        android:onClick="orderButton"
+        android:text="@string/OrderButton"
+        app:layout_constraintBottom_toBottomOf="@+id/ResetButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/ResetButton"
+        app:layout_constraintTop_toTopOf="@+id/ResetButton" />
+
+    <ImageView
+        android:id="@+id/PizzaType"
+        android:layout_width="193dp"
+        android:layout_height="197dp"
+        android:layout_marginStart="65dp"
+        android:layout_marginTop="84dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="35dp"
+        android:contentDescription="@string/type_of_pizza"
+        app:layout_constraintBottom_toTopOf="@+id/pizzaSizeGroup"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/typeGroup"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/pizza_crust" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
